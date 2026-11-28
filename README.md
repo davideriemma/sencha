@@ -56,6 +56,73 @@ The project implements a minimal LiteX SoC architecture that can be instantiated
 - Zephyr SDK and west  
 - `env.sh` to set up the environment (it contains absolute paths of the author's machine: adapt them)
 
+## Quick start
+
+Tested on macOS (Apple Silicon) with Zephyr v4.5.0 and Zephyr SDK 1.0.1.
+
+### 1. Clone with the Zephyr submodule
+
+```bash
+git clone --recurse-submodules https://github.com/davideriemma/sencha.git
+cd sencha
+```
+
+In an existing clone, fetch the submodule with `git submodule update --init`. LiteX is not a submodule: install it into `./litex` (see Requirements).
+
+### 2. Host tools (macOS)
+
+```bash
+brew install cmake ninja gperf ccache dtc libmagic wget
+```
+
+The Zephyr SDK host tools exist only for Linux. On macOS the installer prints that they are not available: this is expected, Homebrew provides the tools.
+
+### 3. Python environment and west
+
+```bash
+source env.sh
+pip install west
+```
+
+### 4. West workspace
+
+`zephyr/` is a west workspace. Only `zephyr/zephyr` is tracked, as a submodule pinned to a Zephyr release; its `west.yml` pins every module, and west fetches them. On a fresh clone:
+
+```bash
+cd zephyr
+west init -l zephyr
+west update
+west zephyr-export
+west packages pip --install
+```
+
+`west init -l` uses the manifest already checked out in `zephyr/zephyr` instead of cloning it again. `west zephyr-export` registers Zephyr with CMake (`~/.cmake/packages/Zephyr`).
+
+### 5. Zephyr SDK (RISC-V toolchain only)
+
+```bash
+cd zephyr/zephyr
+west sdk install -t riscv64-zephyr-elf
+```
+
+The SDK goes to `~/zephyr-sdk-<version>` and is registered with CMake (`~/.cmake/packages/Zephyr-sdk`). In SDK 1.x the compiler is under `gnu/`:
+
+```bash
+~/zephyr-sdk-1.0.1/gnu/riscv64-zephyr-elf/bin/riscv64-zephyr-elf-gcc --version
+```
+
+If the install is interrupted, delete `~/zephyr-sdk-<version>` and, if present, `~/.cmake/packages/Zephyr-sdk`, then run it again. Do not delete `~/.cmake/packages/Zephyr`.
+
+### 6. Changing the Zephyr version
+
+```bash
+cd zephyr/zephyr && git fetch --tags && git checkout vX.Y.Z
+cd .. && west update
+cd .. && git add zephyr/zephyr
+```
+
+Check `zephyr/zephyr/SDK_VERSION` against the installed SDK, and that `git -C zephyr/zephyr describe --tags` prints the bare tag.
+
 ## Usage
 
 ```bash
