@@ -19,3 +19,5 @@ output/thesis/
 # Exclude commits for zephyr and its submodules
 zephyr/*
 !zephyr/zephyr
+eval_max_pheripherals/*
+output/logs/

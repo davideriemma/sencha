@@ -1,3 +1,6 @@
 [submodule "zephyr/zephyr"]
 	path = zephyr/zephyr
 	url = https://github.com/zephyrproject-rtos/zephyr
+[submodule "eval_max_pheripherals/can"]
+	path = eval_max_pheripherals/can
+	url = https://github.com/freecores/can.git
