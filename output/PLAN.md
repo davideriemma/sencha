@@ -18,6 +18,7 @@
 | Chapter 2 Background: citations [35]-[56], bibliography, two-column PDF (`output/thesis/`, not tracked) | Draft + citations done (2 Dec); open items in `bibliografia.md` notes and `ch2_mapping.md` |
 | Chapter 3 Feasibility on GateMate (`output/thesis/03_gatemate_feasibility.md`, not tracked) | Draft done (2 Dec) |
 | Chapter 4 Platform Architecture (`output/thesis/04_platform_architecture.md`, not tracked) | Draft done (2 Dec); new sources [57]-[65], open items in `bibliografia.md` notes |
+| Chapter 7 Agentic Methodology and Assessment (`output/thesis/07_agentic_methodology.md`, not tracked) | Draft done (3 Dec); evidence in `ch7_evidence.md`, sources [66]-[70] in `ch7_sources.md` |
 | M1: Zephyr `hello_world` in simulation | Not done (slipped from 24 Nov) |
 | GateMate synthesis (host, 4 configurations; RoT not yet) | Done (1 Dec); Ch3 draft (2 Dec) |
 
@@ -119,3 +120,5 @@ Weekends are spent at home: writing only, no board or lab work.
 - Chapter 4 reference [65]: which SPDM DSP0274 version to cite (1.4.0 or 1.4.1), with the date from the PDF cover.
 - Chapter 4 reference [60]: read the `lc_ctrl` per-state debug enablement table in a browser.
 - Chapter 4 reference [61]: re-check the `spi_device` quotes against the page.
+- Chapter 1 §1.7: reword the AI-support paragraph to match the Chapter 7 finding (cloud agents made most file changes; local agent mainly commits and small edits).
+- Chapter 7 references [67], [68]: check the quoted wording on the live pages; [70]: verify the MLX README authors on the page before adding them.
